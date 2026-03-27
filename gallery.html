@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery | Laxmi Sai Physiotherapy</title>
+  <meta name="description" content="View our state-of-the-art physiotherapy clinic, private treatment rooms, and specialized rehabilitation gym in Hyderabad.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Simple Lightbox CSS */
+    .lightbox {
+      display: none;
+      position: fixed;
+      z-index: 2000;
+      padding-top: 60px;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background-color: rgba(0,0,0,0.9);
+      backdrop-filter: blur(5px);
+    }
+    .lightbox-content {
+      margin: auto;
+      display: block;
+      width: 80%;
+      max-width: 900px;
+      animation: zoom 0.3s ease;
+      border-radius: 8px;
+    }
+    @keyframes zoom {
+      from {transform:scale(0.8); opacity:0}
+      to {transform:scale(1); opacity:1}
+    }
+    .close {
+      position: absolute;
+      top: 30px;
+      right: 40px;
+      color: #f1f1f1;
+      font-size: 40px;
+      font-weight: bold;
+      transition: 0.3s;
+      cursor: pointer;
+    }
+    .close:hover {
+      color: #bbb;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Utility Bar -->
+  <div class="top-bar">
+    <div class="container">
+      <div class="top-bar-left">
+        <a href="tel:07997134569"><i class="fa-solid fa-phone"></i> 07997134569</a>
+        <a href="mailto:Dr.evgmpt369@gmail.com"><i class="fa-solid fa-envelope"></i> Dr.evgmpt369@gmail.com</a>
+        <span><i class="fa-solid fa-clock"></i> Mon-Sat: 9AM-9PM | Sun: 12PM-9PM</span>
+      </div>
+            <div class="top-bar-right social-icons">
+        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="https://wa.me/917997133369" aria-label="WhatsApp" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Navigation -->
+  <header>
+    <div class="container nav-container">
+      <a href="index.html" class="logo">
+        <i class="fa-solid fa-notes-medical logo-icon"></i>
+        Laxmi Sai <span>Physiotherapy</span>
+      </a>
+      <i class="fa-solid fa-bars menu-toggle" onclick="document.getElementById('nav-menu').classList.toggle('show')"></i>
+      <nav>
+        <ul id="nav-menu">
+           <li><a href="index.html">Home</a></li>
+           <li><a href="about.html">About Us</a></li>
+           <li><a href="services.html">Services</a></li>
+           <li><a href="gallery.html" class="active">Gallery</a></li>
+           <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <div class="container">
+      <h1>Clinic Gallery</h1>
+      <p style="margin-top: 15px; font-size: 1.1rem; opacity: 0.9;">Take a look inside our clean, modern, and fully equipped facility.</p>
+    </div>
+  </div>
+
+  <!-- Gallery Section -->
+  <section class="py-16">
+    <div class="container">
+      <div class="gallery-grid">
+        <!-- New gallery images will be added here soon -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="lightbox">
+    <span class="close" onclick="closeLightbox()">&times;</span>
+    <img class="lightbox-content" id="lightbox-img">
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h3>Laxmi Sai Physiotherapy</h3>
+          <p style="color: var(--blue-soft); margin-top: 15px;">Your trusted partners in pain relief and complete rehabilitation.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Contact Us</h3>
+          <ul>
+            <li><i class="fa-solid fa-location-dot" style="margin-right: 10px;"></i> CHANDRAPURI COLONY ROAD NO-2, 2ND LINE, OPPOSITE TO VARADHI ACADEMY, LPT MARKET BACKSIDE, NEAR L.B NAGAR, HYDERABAD, TELANGANA 500068</li>
+            <li><i class="fa-solid fa-phone" style="margin-right: 10px;"></i> 07997134569</li>
+            <li><i class="fa-solid fa-envelope" style="margin-right: 10px;"></i> Dr.evgmpt369@gmail.com</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2026 Laxmi Sai Physiotherapy. All Rights Reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function openLightbox(src) {
+      document.getElementById('lightbox').style.display = "block";
+      document.getElementById('lightbox-img').src = src;
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').style.display = "none";
+    }
+    // Close on clicking outside the image
+    document.getElementById('lightbox').addEventListener('click', function(e) {
+      if(e.target !== document.getElementById('lightbox-img')) {
+        closeLightbox();
+      }
+    });
+  </script>
+
+  <!-- Floating Social Sidebar -->
+  <div class="floating-socials">
+    <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+    <a href="https://wa.me/917997133369" aria-label="WhatsApp" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i></a>
+    <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+    <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+  </div>
+
+</body>
+</html>
